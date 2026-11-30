@@ -15,6 +15,10 @@ struct Row {
   unsigned long holdMs;
 };
 
+ draw-it-charter-updates
+=======
+// LINE and GAP are in cm. Holds are independent and start when each row wins.
+ main
 Row rows[] = {
   // name      band      lower  upper  GAP  hold
   { "near",    BELOW,       0,     30,   5, 1000UL },
