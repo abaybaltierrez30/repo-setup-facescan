@@ -15,7 +15,10 @@ struct Row {
   unsigned long holdMs;
 };
 
+ draw-it-charter-updates
+=======
 // LINE and GAP are in cm. Holds are independent and start when each row wins.
+ main
 Row rows[] = {
   // name      band      lower  upper  GAP  hold
   { "near",    BELOW,       0,     30,   5, 1000UL },
@@ -101,11 +104,11 @@ void answer(unsigned long now) {
 void loop() {
   digitalWrite(TRIG, LOW);
   delayMicroseconds(2);
-  digitalWrite(TRIG, HIGH);                     // a 10 microsecond ping
+  digitalWrite(TRIG, HIGH);
   delayMicroseconds(10);
   digitalWrite(TRIG, LOW);
   unsigned long us = pulseIn(ECHO, HIGH, 30000);
-  float cm = us ? us / 58.0 : 400.0;            // no echo back: call it far away
+  float cm = us ? us / 58.0 : 400.0;
   unsigned long now = millis();
 
   updateName(cm, now);
